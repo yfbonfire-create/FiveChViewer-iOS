@@ -1,0 +1,284 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CC0000000000000000000001 /* FiveChViewerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000001 /* FiveChViewerApp.swift */; };
+		CC0000000000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* Models.swift */; };
+		CC0000000000000000000003 /* BBSClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000003 /* BBSClient.swift */; };
+		CC0000000000000000000004 /* Parsers.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000004 /* Parsers.swift */; };
+		CC0000000000000000000005 /* UserDataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* UserDataStore.swift */; };
+		CC0000000000000000000006 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000006 /* ContentView.swift */; };
+		CC0000000000000000000007 /* BoardListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000007 /* BoardListView.swift */; };
+		CC0000000000000000000008 /* ThreadListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000008 /* ThreadListView.swift */; };
+		CC0000000000000000000009 /* ThreadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000009 /* ThreadView.swift */; };
+		CC0000000000000000000010 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000010 /* HistoryView.swift */; };
+		CC0000000000000000000011 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000011 /* SettingsView.swift */; };
+		CC0000000000000000000012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000013 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BB0000000000000000000001 /* FiveChViewerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiveChViewerApp.swift; sourceTree = "<group>"; };
+		BB0000000000000000000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		BB0000000000000000000003 /* BBSClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BBSClient.swift; sourceTree = "<group>"; };
+		BB0000000000000000000004 /* Parsers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parsers.swift; sourceTree = "<group>"; };
+		BB0000000000000000000005 /* UserDataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDataStore.swift; sourceTree = "<group>"; };
+		BB0000000000000000000006 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000007 /* BoardListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardListView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000008 /* ThreadListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadListView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000009 /* ThreadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000010 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000011 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB0000000000000000000013 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA1100000000000000000006 /* FiveChViewer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FiveChViewer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA1100000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA1100000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				AA1100000000000000000003 /* FiveChViewer */,
+				DD0000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA1100000000000000000003 /* FiveChViewer */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000001 /* FiveChViewerApp.swift */,
+				DD0000000000000000000001 /* Models */,
+				DD0000000000000000000002 /* Services */,
+				DD0000000000000000000003 /* Views */,
+				BB0000000000000000000013 /* Assets.xcassets */,
+				BB0000000000000000000012 /* Info.plist */,
+			);
+			path = FiveChViewer;
+			sourceTree = "<group>";
+		};
+		DD0000000000000000000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000002 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		DD0000000000000000000002 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000003 /* BBSClient.swift */,
+				BB0000000000000000000004 /* Parsers.swift */,
+				BB0000000000000000000005 /* UserDataStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		DD0000000000000000000003 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000006 /* ContentView.swift */,
+				BB0000000000000000000007 /* BoardListView.swift */,
+				BB0000000000000000000008 /* ThreadListView.swift */,
+				BB0000000000000000000009 /* ThreadView.swift */,
+				BB0000000000000000000010 /* HistoryView.swift */,
+				BB0000000000000000000011 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DD0000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA1100000000000000000006 /* FiveChViewer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA1100000000000000000004 /* FiveChViewer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA110000000000000000000D /* Build configuration list for PBXNativeTarget "FiveChViewer" */;
+			buildPhases = (
+				AA1100000000000000000007 /* Sources */,
+				AA1100000000000000000008 /* Frameworks */,
+				AA1100000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FiveChViewer;
+			productName = FiveChViewer;
+			productReference = AA1100000000000000000006 /* FiveChViewer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA1100000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					AA1100000000000000000004 = {
+						CreatedOnToolsVersion = 15.2;
+					};
+				};
+			};
+			buildConfigurationList = AA110000000000000000000A /* Build configuration list for PBXProject "FiveChViewer" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ja;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ja,
+				Base,
+			);
+			mainGroup = AA1100000000000000000002;
+			productRefGroup = DD0000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA1100000000000000000004 /* FiveChViewer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA1100000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC0000000000000000000012 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA1100000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC0000000000000000000001 /* FiveChViewerApp.swift in Sources */,
+				CC0000000000000000000002 /* Models.swift in Sources */,
+				CC0000000000000000000003 /* BBSClient.swift in Sources */,
+				CC0000000000000000000004 /* Parsers.swift in Sources */,
+				CC0000000000000000000005 /* UserDataStore.swift in Sources */,
+				CC0000000000000000000006 /* ContentView.swift in Sources */,
+				CC0000000000000000000007 /* BoardListView.swift in Sources */,
+				CC0000000000000000000008 /* ThreadListView.swift in Sources */,
+				CC0000000000000000000009 /* ThreadView.swift in Sources */,
+				CC0000000000000000000010 /* HistoryView.swift in Sources */,
+				CC0000000000000000000011 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AA110000000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		AA110000000000000000000C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+		AA110000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGNING_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FiveChViewer/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.fivechviewer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA110000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGNING_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FiveChViewer/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.fivechviewer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA110000000000000000000A /* Build configuration list for PBXProject "FiveChViewer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA110000000000000000000B /* Debug */,
+				AA110000000000000000000C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA110000000000000000000D /* Build configuration list for PBXNativeTarget "FiveChViewer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA110000000000000000000E /* Debug */,
+				AA110000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA1100000000000000000001 /* Project object */;
+}
