@@ -1,0 +1,45 @@
+name: Build
+
+# Actions 分数を節約するため、自動実行はタグ付け時のみ。
+# 通常のビルド確認は手動実行（workflow_dispatch）を使う。
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build for iOS device (no code signing)
+        run: |
+          xcodebuild build \
+            -project FiveChViewer.xcodeproj \
+            -scheme FiveChViewer \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/FiveChViewer.app Payload/
+          zip -r FiveChViewer.ipa Payload
+          ls -la FiveChViewer.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FiveChViewer-ipa
+          path: FiveChViewer.ipa
+
