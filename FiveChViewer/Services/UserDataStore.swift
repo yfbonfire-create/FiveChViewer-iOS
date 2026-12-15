@@ -162,6 +162,17 @@ final class UserDataStore: ObservableObject {
         save()
     }
 
+    /// 一括更新の結果をお気に入りスレへ反映する (identity → タイトル/レス数)。
+    func updateThreadFavorites(_ updates: [String: (title: String, resCount: Int)]) {
+        for index in threadFavorites.indices {
+            if let update = updates[threadFavorites[index].identity] {
+                threadFavorites[index].title = update.title
+                threadFavorites[index].lastResCount = update.resCount
+            }
+        }
+        save()
+    }
+
     func removeHistory(_ entry: HistoryEntry) {
         history.removeAll { $0.identity == entry.identity }
         save()
