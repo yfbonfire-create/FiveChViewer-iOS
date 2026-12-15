@@ -8,6 +8,8 @@ struct BoardListView: View {
     @State private var errorMessage: String? = nil
     @State private var searchText = ""
     @State private var showingAddBoard = false
+    @State private var isRefreshingFavorites = false
+    @State private var refreshMessage: String? = nil
 
     var body: some View {
         List {
@@ -26,9 +28,26 @@ struct BoardListView: View {
                 }
 
                 if !store.threadFavorites.isEmpty {
-                    Section("お気に入りスレッド") {
+                    Section {
                         ForEach(store.threadFavorites) { favorite in
                             threadFavoriteRow(favorite)
+                        }
+                    } header: {
+                        HStack {
+                            Text("お気に入りスレッド")
+                            Spacer()
+                            if isRefreshingFavorites {
+                                ProgressView()
+                            } else {
+                                Button("一括更新") {
+                                    Task { await refreshFavoriteThreads() }
+                                }
+                                .font(.caption)
+                            }
+                        }
+                    } footer: {
+                        if let refreshMessage {
+                            Text(refreshMessage)
                         }
                     }
                 }
@@ -90,6 +109,7 @@ struct BoardListView: View {
         }
         .refreshable {
             await loadMenu()
+            await refreshFavoriteThreads()
         }
         .task {
             if categories.isEmpty {
@@ -168,6 +188,41 @@ struct BoardListView: View {
     }
 
     // MARK: - 取得
+
+    /// お気に入りスレを一括更新する。板ごとに subject.txt を1回だけ取得し、
+    /// レス数とタイトルを追随させる。subject.txt に無いスレは dat落ちとして数える。
+    private func refreshFavoriteThreads() async {
+        let favorites = store.threadFavorites
+        guard !favorites.isEmpty, !isRefreshingFavorites else { return }
+        isRefreshingFavorites = true
+        defer { isRefreshingFavorites = false }
+
+        var updates: [String: (title: String, resCount: Int)] = [:]
+        var missing = 0
+        var failedBoards = 0
+        let byBoard = Dictionary(grouping: favorites) { $0.target.board.id }
+        for (_, favs) in byBoard {
+            guard let board = favs.first?.target.board else { continue }
+            do {
+                let summaries = try await BBSClient.shared.fetchThreads(board: board)
+                let byKey = Dictionary(uniqueKeysWithValues: summaries.map { ($0.threadKey, $0) })
+                for favorite in favs {
+                    if let summary = byKey[favorite.threadKey] {
+                        updates[favorite.identity] = (summary.title, summary.resCount)
+                    } else {
+                        missing += 1
+                    }
+                }
+            } catch {
+                failedBoards += 1
+            }
+        }
+        store.updateThreadFavorites(updates)
+        var parts = ["更新\(updates.count)件"]
+        if missing > 0 { parts.append("dat落ち\(missing)件") }
+        if failedBoards > 0 { parts.append("取得失敗\(failedBoards)板") }
+        refreshMessage = "一括更新: " + parts.joined(separator: " / ")
+    }
 
     private func loadMenu() async {
         isLoading = true
